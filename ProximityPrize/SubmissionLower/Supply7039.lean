@@ -16,8 +16,8 @@ open Koala6971.Order2 (Source2 evalAt2 sourceHasse2)
 open Koala7000.IsolatedJet22J (Poly4 p7000 jetPoint)
 open Koala7000.FloorBeforeFrob (Poly5 hasseZ4 hasseZ5 sourceToPoly5 sourceToPoly5_ne_zero
   sourceToPoly5_caps sourceToPoly5_hasseZ sourceToPoly5_hasseV specFrob aeval_jetPoint_specFrob)
-open Koala7000.MiddleBanks (BankRow WindowCert)
-open Koala7000.StaticDiff (T7000 b7000)
+open Koala7000.MiddleBanks (BankRow WindowCert T7000)
+open Koala7000.StaticDiff (b7000)
 open Koala7000.Bezout3Cap (pointKer4)
 open Koala7000.Plucker (TriWeightedAmbient triWeightedAmbient_le_rect)
 open Koala7014.CascadePair (LastCut lastCut_of_coefficient lastCut_of_symmetric)
@@ -29,7 +29,7 @@ open scoped Classical
 noncomputable section
 
 variable {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K}
-    {F : P1.FamilyAt T7000 M Γ} {W : WindowCert} {A : Finset K}
+    {F : P1.FamilyAt Koala7000.StaticDiff.T7000 M Γ} {W : WindowCert} {A : Finset K}
 
 lemma price_source (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 4375)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
@@ -48,7 +48,12 @@ lemma detected_of_tested (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 4375)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
-    (hA : A ⊆ Γ) (src : Koala7000.MiddleBanks.Tested M F W)
+    (hA : A ⊆ Γ) (src : ∀ (m : ℕ) (r : BankRow), Koala7000.MiddleBanks.skewCheck W.lo W.hi 25000 m r = true →
+      ∃ P : Source2, P ≠ 0 ∧
+        P ∈ TriWeightedAmbient r.D r.w r.t r.u 25000 r.A (b7000 + M.overhead.toNat)
+          (r.S * T7000 + 2 * M.overhead.toNat * (r.D + r.w)) ∧
+        (∀ γ ∈ Γ, ∀ i ≤ m, ∀ j ≤ r.g,
+          evalAt2 (sourceHasse2 1 j (sourceHasse2 0 i P)) (M.label γ) (F.scalar γ) = 0))
     {s : Stage} (ht : Koala7000.MiddleBanks.skewCheck W.lo W.hi 25000 s.m s.r = true)
     (hlt : s.r.S * T7000 + 2 * W.hi * (s.r.D + s.r.w) < p7000) :
     Detected M F A W s := by

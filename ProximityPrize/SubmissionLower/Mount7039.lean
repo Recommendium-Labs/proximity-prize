@@ -26,7 +26,7 @@ open Koala7014.Bezout4Cap (Cap4 Class4 Chamber4 addCap4 scaleCap4 addClass4 scal
   cap4OfRow chamber4_cap4OfRow Support4Cap HasCap4 hasCap4_mono hasCap4_add
   hasCap4_of_sourceToPoly4_tight)
 open Koala7000.Bezout3Cap (sourceToPoly4 aeval_jetPoint_sourceToPoly4)
-open Koala7000.StaticDiff (T7000 n7000 b7000 Cstat csConst cpConst
+open Koala7000.StaticDiff (n7000 b7000 Cstat csConst cpConst
   IsZFree isZFree_of_hasCap4 staticJetPoint eval_staticJetPoint_eq_jetPoint
   dX dX_C dX_eval D2 static_lower_count moving_value_count vertical_prime_count zCoeff)
 open Koala7000.StaticSurface (embedL4 TrueWeightLT exactCap4 chamber4_exactCap4
@@ -34,7 +34,7 @@ open Koala7000.StaticSurface (embedL4 TrueWeightLT exactCap4 chamber4_exactCap4
   trueWeightLT_of_dvd_zvCoeff4 static_surface_irred_count static_surface_product_count)
 open Koala7000.FloorBeforeFrob (Poly3 Poly5 emb34 hasseZ4 hasseZ4_zero hasseZ4_mul
   hasseZ5 sourceToPoly5 sourceToPoly5_hasseZ specFrob zCoeff_coeff_sourceToPoly5 hasCap4_hasseZ4)
-open Koala7000.MiddleBanks (BankRow WindowCert)
+open Koala7000.MiddleBanks (BankRow WindowCert T7000)
 open Koala7000.Bezout3Cap (pointKer4)
 open Koala7014.CascadePair (eAxis coord5 Cstat_mono_mid cpConst_mono_mid)
 open Koala7014.ReverseCheck
@@ -66,7 +66,7 @@ def feasible (W : WindowCert) (e : Reserve) (k : ℕ) : Prop :=
     payTotal W e ss + k ≤ middleCap
 
 structure Carrier {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (W : WindowCert) (A : Finset K)
+    (F : P1.FamilyAt Koala7000.StaticDiff.T7000 M Γ) (W : WindowCert) (A : Finset K)
     (D : Donors (xPlan W) A (kernels M F)) : Prop where
   init : StartData D
   menu : Menu D M.overhead.toNat
@@ -74,7 +74,7 @@ structure Carrier {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
   offer : ∀ s, ready W s → Detected M F A W s
 
 theorem Carrier.paid {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K}
-    {F : P1.FamilyAt T7000 M Γ} {W : WindowCert} {A : Finset K}
+    {F : P1.FamilyAt Koala7000.StaticDiff.T7000 M Γ} {W : WindowCert} {A : Finset K}
     {D : Donors (xPlan W) A (kernels M F)} (b : Carrier M F W A D)
     {e : Reserve} {k : ℕ} (h : feasible W e k) :
     Payable M F A W e k := by
@@ -88,7 +88,7 @@ structure Budget39 (W : WindowCert) : Prop where
   hA : W.h0.A ≤ 25000
   plain : feasible W .plain 50000000000
   hard : ∀ {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (A : Finset K) (D : Donors (xPlan W) A (kernels M F)),
+    (F : P1.FamilyAt Koala7000.StaticDiff.T7000 M Γ) (A : Finset K) (D : Donors (xPlan W) A (kernels M F)),
     1 ≤ M.overhead → M.overhead ≤ 3429 → W.lo ≤ M.overhead.toNat → M.overhead.toNat ≤ W.hi →
     A ⊆ Γ → Carrier M F W A D →
     ∀ p, Irreducible p → Terminal D p →
@@ -97,7 +97,7 @@ structure Budget39 (W : WindowCert) : Prop where
 
 open scoped Classical in
 theorem cascade_reverse_bound (cov : Koala7000.Cascade26A.Coverage44) {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead) (hmid : M.overhead ≤ 3429)
+    (F : P1.FamilyAt Koala7000.StaticDiff.T7000 M Γ) (hlo : 1 ≤ M.overhead) (hmid : M.overhead ≤ 3429)
     (h22J : IsolatedJet22JSpec7014)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
@@ -109,7 +109,12 @@ theorem cascade_reverse_bound (cov : Koala7000.Cascade26A.Coverage44) {u del} (M
         (r.S * T7000 + M.overhead.toNat * (r.D + r.w)))
     (hP1_zero : ∀ idx (γ : K), γ ∈ Γ → ∀ s ≤ (W.ones idx).g,
       evalAt2 (sourceHasse2 0 s (P1 idx)) (M.label γ) (F.scalar γ) = 0)
-    (src : Koala7000.MiddleBanks.Tested M F W)
+    (src : ∀ (m : ℕ) (r : BankRow), Koala7000.MiddleBanks.skewCheck W.lo W.hi 25000 m r = true →
+      ∃ P : Source2, P ≠ 0 ∧
+        P ∈ Koala7000.Plucker.TriWeightedAmbient r.D r.w r.t r.u 25000 r.A (b7000 + M.overhead.toNat)
+          (r.S * T7000 + 2 * M.overhead.toNat * (r.D + r.w)) ∧
+        (∀ γ ∈ Γ, ∀ i ≤ m, ∀ j ≤ r.g,
+          evalAt2 (sourceHasse2 1 j (sourceHasse2 0 i P)) (M.label γ) (F.scalar γ) = 0))
     {S0_stat : Poly4} {H0' : Poly5}
     (hS0_ne : S0_stat ≠ 0) (hS0_Z : IsZFree S0_stat)
     (hS0_cap : HasCap4 S0_stat ((rowClass4 W.h0).1, 0))

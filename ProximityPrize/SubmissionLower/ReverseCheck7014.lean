@@ -14,8 +14,8 @@ namespace Koala7014.ReverseCheck
 
 open Koala7000.IsolatedJet22J (p7000)
 open Koala7014.Bezout4Cap
-open Koala7000.StaticDiff (T7000 b7000 Cstat csConst cpConst)
-open Koala7000.MiddleBanks (BankRow WindowCert)
+open Koala7000.StaticDiff (b7000 Cstat csConst cpConst)
+open Koala7000.MiddleBanks (BankRow WindowCert T7000)
 open Koala7000.Cascade26A (bankCap)
 open Koala7014.CascadePair (eAxis coord5 extraGuards)
 open Koala7024

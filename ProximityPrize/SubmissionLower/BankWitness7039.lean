@@ -237,7 +237,7 @@ noncomputable section
 
 
 def Tested {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178855 M Γ) (W : WindowCert) : Prop :=
+    (F : P1.FamilyAt T7000 M Γ) (W : WindowCert) : Prop :=
   ∀ (m : ℕ) (r : BankRow), skewCheck W.lo W.hi 25000 m r = true →
     ∃ P : Source2, P ≠ 0 ∧
       P ∈ TriWeightedAmbient r.D r.w r.t r.u 25000 r.A (b7000 + M.overhead.toNat)
@@ -246,7 +246,7 @@ def Tested {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
         evalAt2 (sourceHasse2 1 j (sourceHasse2 0 i P)) (M.label γ) (F.scalar γ) = 0)
 
 structure MiddleBanksData {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178855 M Γ) (W : WindowCert) where
+    (F : P1.FamilyAt T7000 M Γ) (W : WindowCert) where
   hlo : W.lo ≤ M.overhead.toNat
   hhi : M.overhead.toNat ≤ W.hi
   Dpole : PoleData M.overhead.toNat
@@ -443,7 +443,7 @@ private lemma rowCheck_gap_le {lo hi l h : ℕ} {r : BankRow}
 
 theorem middle_banks_of_checks (W : WindowCert)
     (win_ok : windowCheck W = true)
-    {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K} (F : P1.FamilyAt 178855 M Γ)
+    {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K} (F : P1.FamilyAt T7000 M Γ)
     (hlo_int : 1 ≤ M.overhead) (hhi_int : M.overhead ≤ 4375)
     (hw_lo : W.lo ≤ M.overhead.toNat) (hw_hi : M.overhead.toNat ≤ W.hi) :
     Nonempty (MiddleBanksData M F W) := by

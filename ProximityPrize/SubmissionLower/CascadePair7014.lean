@@ -67,7 +67,7 @@ at the generic point with its local length and then on one extra proper cut. -/
 lemma extraCost_eq (k : ℕ) (x y xbar ybar : Class4) :
     (extraCost k x y xbar ybar : ℚ) = specialCost k x y xbar +
       ((I4 x y J0Class4 ybar : ℚ) + (I4 x y UClass4 ybar : ℚ) +
-        12 * (I4 x y (scaleCap4 3 ybar.1, 0) ybar : ℚ)) := by
+        13 * (I4 x y (scaleCap4 3 ybar.1, 0) ybar : ℚ)) := by
   unfold extraCost specialCost
   push_cast
   ring

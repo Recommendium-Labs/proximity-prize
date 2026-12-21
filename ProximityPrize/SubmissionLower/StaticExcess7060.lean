@@ -3341,10 +3341,11 @@ Given `P = P_stat * P_mov` in `Source2` with:
 - `HasCap4 (sourceToPoly4 P_stat) (P₀, 0)` with `Chamber4 P₀`, `P₀.1 < p7000`, `TrueWeightLT (sourceToPoly4 P_stat) k p7000`,
 then the number of retained shifts in `Γ_stat` vanishing on `P_stat` is at most
 `excessTotal P₀ k e_kill`! -/
-theorem static_excess_product_count_of_pointwise {h e_kill : ℕ}
+theorem static_excess_product_count_of_pointwise_at {h e_kill T : ℕ}
     {D : PoleData h} (Crt : CRTLift D) (poles : Finset (Fin 2))
     {u0 del} (M : P1.ModelAt 35505 u0 del) {Γ Γ_stat : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 4500)
+    (hT_ge : T7000 ≤ T)
     (hsub : Γ_stat ⊆ Γ)
     (hres : ∀ γ ∈ Γ_stat, MarkResidues D (M.label γ) (F.scalar γ))
     (hnode : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
@@ -3352,8 +3353,8 @@ theorem static_excess_product_count_of_pointwise {h e_kill : ℕ}
     {P_stat : Source2} (hP_stat_ne : P_stat ≠ 0)
     (hP_stat_Z : IsZFreeSource2 P_stat)
     (hex_stat : ∀ (γ : K) (hγ : γ ∈ Γ_stat), ∃ A' : Finset I,
-      A' ⊆ (F.mark γ (hsub hγ)).bad.support ∧ A'.card = T7000 ∧
-      (e_kill : ℤ) * (((T7000 + 2 + poles.card * h : ℕ) : ℤ) - ((b7000 + M.overhead.toNat : ℕ) : ℤ)) <
+      A' ⊆ (F.mark γ (hsub hγ)).bad.support ∧ A'.card = T ∧
+      (e_kill : ℤ) * (((T + 2 + poles.card * h : ℕ) : ℤ) - ((b7000 + M.overhead.toNat : ℕ) : ℤ)) <
         excess2 Crt poles (fun i => algebraMap K L (M.word i)) A' (b7000 + M.overhead.toNat) P_stat)
     {P₀ : Cap4} (hCh₀ : Chamber4 P₀) (hPlt : P₀.1 < p7000)
     (hcap₀ : HasCap4 (sourceToPoly4 P_stat) (P₀, 0))
@@ -3364,7 +3365,7 @@ theorem static_excess_product_count_of_pointwise {h e_kill : ℕ}
   set k := b7000 + M.overhead.toNat
   set wordL : I → L := fun i => algebraMap K L (M.word i)
   have hk2 : 2 ≤ k := by dsimp [k, b7000]; omega
-  have hgap_nn : k ≤ T7000 + 2 + poles.card * h := by dsimp [k, b7000, T7000]; omega
+  have hgap_nn : k ≤ T + 2 + poles.card * h := by dsimp [k, b7000, T7000] at hT_ge ⊢; omega
   have hdeg_le : ∀ γ ∈ Γ, (liftPoly (F.scalar γ)).natDegree ≤ k := fun γ hγ => by
     have hm := (F.mark γ hγ).scalar_degree
     rw [liftPoly, Polynomial.natDegree_map]

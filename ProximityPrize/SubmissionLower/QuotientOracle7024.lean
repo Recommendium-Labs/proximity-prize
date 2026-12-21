@@ -106,7 +106,7 @@ theorem quotient_oracle (cov : Coverage44) {u del} (M : P1.ModelAt 35505 u del) 
     (P1 : Fin 10 → Source2) (hP1_ne : ∀ idx, P1 idx ≠ 0)
     (hP1_amb : ∀ idx, let r := W.ones idx;
       P1 idx ∈ Koala7000.Plucker.TriWeightedAmbient r.D r.w r.t r.u r.A 0 (b7000 + M.overhead.toNat)
-        (r.S * T7000 + M.overhead.toNat * (r.D + r.w)))
+        (r.S * Koala7000.MiddleBanks.T7000 + M.overhead.toNat * (r.D + r.w)))
     {A : Finset K} (hA : A ⊆ Γ)
     (D : Donors W A (fun γ => pointKer4 (jetPoint M F γ)))
     (hG8 : D.G 8 = sourceToPoly4 (P1 8)) (hG9 : D.G 9 = sourceToPoly4 (P1 9)) : Oracle D ∧ Menu D M.overhead.toNat := by
@@ -118,8 +118,8 @@ theorem quotient_oracle (cov : Coverage44) {u del} (M : P1.ModelAt 35505 u del) 
     rw [hG8] at h8
     rw [hG9] at h9
     have hW :
-        ((W.ones 8).S * T7000 + M.overhead.toNat * ((W.ones 8).D + (W.ones 8).w) - 1) / ((W.ones 8).g + 1) ≤
-        ((W.ones 8).S * T7000 + W.hi * ((W.ones 8).D + (W.ones 8).w) - 1) / ((W.ones 8).g + 1) :=
+        ((W.ones 8).S * Koala7000.MiddleBanks.T7000 + M.overhead.toNat * ((W.ones 8).D + (W.ones 8).w) - 1) / ((W.ones 8).g + 1) ≤
+        ((W.ones 8).S * Koala7000.MiddleBanks.T7000 + W.hi * ((W.ones 8).D + (W.ones 8).w) - 1) / ((W.ones 8).g + 1) :=
       Nat.div_le_div_right (Nat.sub_le_sub_right
         (Nat.add_le_add_left (Nat.mul_le_mul_right _ hW_hi) _) _)
     obtain ⟨ha,hband⟩ := anchor_info D

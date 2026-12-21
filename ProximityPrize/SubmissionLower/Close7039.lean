@@ -13,8 +13,9 @@ open Koala7060.Protocol
 open Koala7000.MiddleBanks (WindowCert MiddleBanksData rowGap)
 open Koala7014.Bezout4Cap (Cap4 Chamber4 addCap4 leCap4 leCap4_refl leCap4_trans
   cap4OfRow HasCap4 hasCap4_mono J4 M4 J4_nonneg M4_nonneg chamber4_ray3)
-open Koala7000.StaticDiff (IsZFree zCoeff T7000 b7000 Cstat csConst cpConst isZFree_C
+open Koala7000.StaticDiff (IsZFree zCoeff b7000 Cstat csConst cpConst isZFree_C
   isZFree_zCoeff hasCap4_zCoeff exists_zCoeff_ne_zero)
+open Koala7000.MiddleBanks (T7000)
 open Koala7000.StaticSurface (TrueWeightLT exactCap4 hasCap4_exactCap4 chamber4_exactCap4
   embedL4 exactCap4_mul leCap4_exactCap4_of_hasCap4 trueWeightLT_of_dvd_zvCoeff4
   static_surface_product_count)
@@ -35,7 +36,7 @@ open Koala7000.Plucker (sourceHasse2_other_mem_singleBlockPoleSliceSpace
   sourceHasse2_mem_triWeightedAmbient mem_physical2_sourceHasse2)
 open Koala7060.StaticExcess (IsZFreeSource2 excess2 excessTotal
   excess2_mul excess2_ge_of_mem evalAt2_eq_zero_of_excess2_pos
-  static_excess_product_count_of_pointwise isZFreeSource2_isOnePole)
+  static_excess_product_count_of_pointwise_at isZFreeSource2_isOnePole)
 open scoped Polynomial BigOperators Classical
 
 noncomputable section
@@ -241,13 +242,13 @@ private lemma ceil_div_mono {a b c d : ℕ} (hb : 0 < b) (hd : 0 < d) (hac : a �
       omega
   exact q1.trans (Nat.div_le_div_right (by omega))
 
-private lemma Cstat_mono {k1 k2 : ℕ} (h : k1 ≤ k2) (hk2 : k2 < T7000) :
+private lemma Cstat_mono {k1 k2 : ℕ} (h : k1 ≤ k2) (hk2 : k2 < Koala7000.StaticDiff.T7000) :
     Cstat k1 ≤ Cstat k2 := by
   unfold Cstat
   refine max_le_max (by omega) (Nat.add_le_add_left ?_ 2)
   exact ceil_div_mono (by omega) (by omega) (Nat.mul_le_mul_right _ (by omega)) (by omega)
 
-private lemma cpConst_mono {k1 k2 : ℕ} (h : k1 ≤ k2) (hk2 : k2 < T7000) :
+private lemma cpConst_mono {k1 k2 : ℕ} (h : k1 ≤ k2) (hk2 : k2 < Koala7000.StaticDiff.T7000) :
     cpConst k1 ≤ cpConst k2 := by
   unfold cpConst
   refine max_le_max le_rfl (max_le_max (by omega) (Nat.add_le_add_left ?_ 12))
@@ -267,7 +268,7 @@ private lemma ceil_div_le_nat {a b : ℕ} (hb : 0 < b) :
   exact_mod_cast hnat
 
 private lemma excessTotal_le_excessPriceNat {P₀ : Cap4} {kM kW ek : ℕ}
-    (hCh : Chamber4 P₀) (hk : kM ≤ kW) (hkW : kW < T7000) :
+    (hCh : Chamber4 P₀) (hk : kM ≤ kW) (hkW : kW < Koala7000.StaticDiff.T7000) :
     excessTotal P₀ kM ek ≤ (excessPriceNat P₀ kW ek : ℚ) := by
   have hJ : 0 ≤ J4 P₀ := J4_nonneg hCh
   have hM : 0 ≤ M4 P₀ P₀ Koala7014.Bezout4Cap.ray3 := M4_nonneg hCh hCh chamber4_ray3
@@ -832,12 +833,32 @@ private lemma exists_primitive_poly3 (p : Poly3) (hp : Irreducible p) :
         exact h1.trans hass
       exact ih r' hr'_ne hrm0' hdeg' hass'
 
+private def famMono7050 {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) : P1.FamilyAt Koala7000.StaticDiff.T7000 M Γ where
+  scalar := F.scalar
+  distinct := F.distinct
+  mark γ hγ :=
+    let mk := F.mark γ hγ
+    { bad := { support := mk.bad.support
+               decoder := mk.bad.decoder
+               agreement := (by decide : Koala7000.StaticDiff.T7000 ≤ T7000).trans mk.bad.agreement
+               degree := mk.bad.degree
+               hits := mk.bad.hits
+               nonjoint := mk.bad.nonjoint }
+      avoids_deleted := mk.avoids_deleted
+      scalar_fixed := mk.scalar_fixed
+      scalar_degree := mk.scalar_degree
+      scalar_hits := mk.scalar_hits
+      pole_unit := mk.pole_unit
+      identity := mk.identity }
+
 theorem middle_from_banks (cov : Koala7000.Cascade26A.Coverage44)
     (h22J : IsolatedJet22JSpec7014) {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
-    (hFam : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+    (hFam : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     (W : WindowCert) (banks : MiddleBanksData M hFam W) (b : Budget39 W)
     (hW_ub : W.hi < 47784) : Γ.card ≤ midBudget7000 := by
   classical
+  let hFam0 : P1.FamilyAt Koala7000.StaticDiff.T7000 M Γ := famMono7050 hFam
   have hk2 : 2 ≤ b7000 + M.overhead.toNat := by unfold b7000; omega
   have hW_hi : M.overhead.toNat ≤ W.hi := banks.hhi
   have hW_lo : W.lo ≤ M.overhead.toNat := banks.hlo
@@ -1086,14 +1107,14 @@ theorem middle_from_banks (cov : Koala7000.Cascade26A.Coverage44)
     have hstatic : Γ_s0.card ≤ staticPrice W := by
       have hCh₀ : Chamber4 (rowClass4 W.h0).1 := Koala7014.ReverseCheck.ch_row b.init.1
       have hPlt : (rowClass4 W.h0).1.1 < p7000 := b.init.1.2.2.2.2
-      have hbd := static_surface_product_count M hFam (by omega) (by omega)
+      have hbd := static_surface_product_count M hFam0 (by omega) (by omega)
         hCh₀ hPlt hS0_ne hS0_cap hS0_wt (Finset.filter_subset _ _) (fun γ hγ => by
-          rw [Koala7000.StaticDiff.eval_staticJetPoint_eq_jetPoint M hFam γ hS0_Z]
+          rw [Koala7000.StaticDiff.eval_staticJetPoint_eq_jetPoint M hFam0 γ hS0_Z]
           exact (Finset.mem_filter.mp hγ).2)
       have hC_le : csConst kM ≤ csConst kW :=
-        Nat.mul_le_mul (by omega) (Cstat_mono hkM_le (by dsimp [kW, b7000, T7000]; omega))
+        Nat.mul_le_mul (by omega) (Cstat_mono hkM_le (by dsimp [kW, b7000, Koala7000.StaticDiff.T7000]; omega))
       have hcp_le : cpConst kM ≤ cpConst kW :=
-        cpConst_mono hkM_le (by dsimp [kW, b7000, T7000]; omega)
+        cpConst_mono hkM_le (by dsimp [kW, b7000, Koala7000.StaticDiff.T7000]; omega)
       have hsp : staticPrice W = csConst kW * (J4 (rowClass4 W.h0).1).toNat +
           cpConst kW * ((rowClass4 W.h0).1.1 * (rowClass4 W.h0).1.1) := by
         simp [staticPrice, hek0, kW]
@@ -1107,14 +1128,26 @@ theorem middle_from_banks (cov : Koala7000.Cascade26A.Coverage44)
       have hJ_nn : (0 : ℚ) ≤ ((J4 (rowClass4 W.h0).1).toNat : ℚ) := by positivity
       have hleQ : (Γ_s0.card : ℚ) ≤ ((csConst kW * (J4 (rowClass4 W.h0).1).toNat +
           cpConst kW * ((rowClass4 W.h0).1.1 * (rowClass4 W.h0).1.1) : ℕ) : ℚ) := by
-        push_cast; nlinarith [sq_nonneg ((rowClass4 W.h0).1.1 : ℚ)]
+        have h1 : (csConst kM : ℚ) * ((J4 (rowClass4 W.h0).1).toNat : ℚ) ≤
+            (csConst kW : ℚ) * ((J4 (rowClass4 W.h0).1).toNat : ℚ) :=
+          mul_le_mul_of_nonneg_right hC_leQ hJ_nn
+        have h2 : (cpConst kM : ℚ) * ((rowClass4 W.h0).1.1 * (rowClass4 W.h0).1.1 : ℚ) ≤
+            (cpConst kW : ℚ) * ((rowClass4 W.h0).1.1 * (rowClass4 W.h0).1.1 : ℚ) :=
+          mul_le_mul_of_nonneg_right hcp_leQ (mul_self_nonneg _)
+        have hjp : ∀ γ, jetPoint M hFam0 γ = jetPoint M hFam γ := fun _ => rfl
+        have hbd' : (Γ_s0.card : ℚ) ≤
+            (cpConst kM : ℚ) * ((rowClass4 W.h0).1.1 * (rowClass4 W.h0).1.1 : ℚ) +
+            (csConst kM : ℚ) * ((J4 (rowClass4 W.h0).1).toNat : ℚ) := by
+          simpa only [hjp, sq, kM] using hbd
+        push_cast
+        linarith
       exact_mod_cast hleQ
     have hH0_van : ∀ γ ∈ Γ, γ ∉ Γ_s0 → ∀ r0 ≤ W.h0.g, ∀ r1 ≤ W.h0.g,
         MvPolynomial.eval (jetPoint M hFam γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0 :=
       fun γ hγ hnot =>
         stripped_hasse_vanishing M hFam hS0_Z hfac0 banks.H0_zero γ hγ
           (fun h0 => hnot (Finset.mem_filter.mpr ⟨hγ, h0⟩))
-    exact (cascade_reverse_bound cov M hFam (by omega) hhi h22J W
+    exact (cascade_reverse_bound cov M hFam0 (by omega) hhi h22J W
       banks.hlo banks.hhi banks.Dpole banks.hres banks.P1 banks.P1_ne banks.P1_amb banks.P1_zero
       banks.tests hS0_ne hS0_Z hS0_cap hS0_wt hH0'_ne hH0'_prim hH0'_deg hH0'_cap Γ_s0 hH0_van hstatic b).trans
       (by decide)
@@ -1129,8 +1162,8 @@ theorem middle_from_banks (cov : Koala7000.Cascade26A.Coverage44)
     have hstatic : Γ_s0.card ≤ staticPrice W := by
       have hCh₀ : Chamber4 (rowClass4 W.h0).1 := Koala7014.ReverseCheck.ch_row b.init.1
       have hPlt : (rowClass4 W.h0).1.1 < p7000 := b.init.1.2.2.2.2
-      have hbd := static_excess_product_count_of_pointwise (e_kill := W.h0.ek) banks.Crt Finset.univ M hFam
-        (by omega) (by omega) (Finset.filter_subset _ _)
+      have hbd := static_excess_product_count_of_pointwise_at (e_kill := W.h0.ek) (T := T7000) banks.Crt Finset.univ M hFam0
+        (by omega) (by omega) (by decide) (Finset.filter_subset _ _)
         (fun γ hγ => banks.hres γ (Finset.mem_filter.mp hγ).1)
         banks.hnode
         (fun γ hγ i _ => banks.Crt.regular i (K1_14_1.seedPair (M.label γ) i)
@@ -1142,7 +1175,7 @@ theorem middle_from_banks (cov : Koala7000.Cascade26A.Coverage44)
           exact ⟨A', hsub', hcard', by simpa [Finset.card_univ, Fintype.card_fin, gapZ, kM, wordL] using hex'⟩)
         hCh₀ hPlt hS0_cap hS0_wt
         (fun γ hγ => ((Finset.mem_filter.mp hγ).2 : isBad γ).1)
-      have hmono := excessTotal_le_excessPriceNat (ek := W.h0.ek) hCh₀ hkM_le (by dsimp [kW, b7000, T7000]; have := banks.hhi; omega)
+      have hmono := excessTotal_le_excessPriceNat (ek := W.h0.ek) hCh₀ hkM_le (by dsimp [kW, b7000, Koala7000.StaticDiff.T7000]; have := banks.hhi; omega)
       have hsp : staticPrice W = excessPriceNat (rowClass4 W.h0).1 kW W.h0.ek := by
         simp [staticPrice, hek0, kW]
       rw [hsp]
@@ -1231,7 +1264,7 @@ theorem middle_from_banks (cov : Koala7000.Cascade26A.Coverage44)
               dsimp only [gapZ, kM, Koala7000.MiddleBanks.T7000, Koala7000.MiddleBanks.b7000,
                 Koala7000.StaticDiff.T7000, Koala7000.StaticDiff.b7000]
               push_cast
-              have : 131071 + M.overhead.toNat ≤ 178857 + 2 * M.overhead.toNat := by omega
+              have : 131071 + M.overhead.toNat ≤ 178955 + 2 * M.overhead.toNat := by omega
               rw [Nat.cast_sub this]; push_cast; ring
             linarith
           exact evalAt2_eq_zero_of_excess2_pos banks.Crt Finset.univ wordL A' hk2 hpos_Q
@@ -1248,7 +1281,7 @@ theorem middle_from_banks (cov : Koala7000.Cascade26A.Coverage44)
               have hh := (hFam.mark γ hγ).scalar_hits j (hA'_sub hj)
               rw [K1_14.liftPoly, K1_14_1.nodeL, Polynomial.eval_map, Polynomial.eval₂_at_apply, hh])
       · exact stripped_hasse_vanishing M hFam hS0_Z hfac0 banks.H0_zero γ hγ hS r0 hr0 r1 hr1
-    exact (cascade_reverse_bound cov M hFam (by omega) hhi h22J W
+    exact (cascade_reverse_bound cov M hFam0 (by omega) hhi h22J W
       banks.hlo banks.hhi banks.Dpole banks.hres banks.P1 banks.P1_ne banks.P1_amb banks.P1_zero
       banks.tests hS0_ne hS0_Z hS0_cap hS0_wt hH0'_ne hH0'_prim hH0'_deg hH0'_cap Γ_s0 hH0_van hstatic b).trans
       (by decide)
