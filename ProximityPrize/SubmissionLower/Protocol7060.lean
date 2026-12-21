@@ -23,8 +23,8 @@ abbrev Words := P1.Words
 def queryRadius : ℝ≥0 := claimedRadius 95 299
 def radius : ℝ := queryRadius
 abbrev countBudget : ℕ := 274980728111395087
-abbrev listCap : ℕ := 2035238999300094
-abbrev mcaCap : ℕ := 272945489112094993
+abbrev listCap : ℕ := 14000000000000000
+abbrev mcaCap : ℕ := 260980728111395087
 
 theorem threshold {s : ℕ} (h : (Fintype.card I : ℝ) * (1 - radius) ≤ s) : A ≤ s := by
   rw [IRSProfile.card_index] at h
