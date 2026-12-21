@@ -2352,8 +2352,8 @@ theorem excess_dichotomy_source2 {h : ℕ} {D : PoleData h} (Crt : CRTLift D)
 /-- General 1D curve-pair bound: for ANY irreducible `z`-free `R ∈ Poly4` (cap `(P_R, 0)`) and
 ANY `z`-free `G ∈ Poly4` (cap `(Q, 0)`) with `R ∤ G`,
 `|Γ ∩ {R = 0, G = 0}| ≤ Cstat k * M4 P_R P_R Q`. -/
-theorem curve_pair_bound {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem curve_pair_bound {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 4500)
     {P_R Q : Cap4} (hChR : Chamber4 P_R) (hChQ : Chamber4 Q)
     (hd1 : 1 ≤ P_R.1) (ht1 : 1 ≤ P_R.2.1) (hu1 : 1 ≤ P_R.2.2.1) (hw2 : 2 ≤ P_R.2.2.2)
     (hPlt : P_R.1 < p7000)
@@ -2676,7 +2676,7 @@ lemma sourceToPoly4_isZFree {Q : Source2} (hQ : IsZFreeSource2 Q) :
   subst heq
   simp [Finsupp.embDomain_notin_range]
 
-lemma evalAt2_eq_zero_iff_staticJetPoint {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
+lemma evalAt2_eq_zero_iff_staticJetPoint {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) {γ : K} {Q : Source2} (hQ : IsZFreeSource2 Q) :
     evalAt2 Q (M.label γ) (F.scalar γ) = 0 ↔
       MvPolynomial.eval (staticJetPoint M F γ) (sourceToPoly4 Q) = 0 := by
@@ -3343,8 +3343,8 @@ then the number of retained shifts in `Γ_stat` vanishing on `P_stat` is at most
 `excessTotal P₀ k e_kill`! -/
 theorem static_excess_product_count {h D0 w t u A₀ A₁ S Lpole W e_kill : ℕ}
     {D : PoleData h} (Crt : CRTLift D) (poles : Finset (Fin 2))
-    {u0 del} (M : P1.ModelAt 35193 u0 del) {Γ Γ_stat : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+    {u0 del} (M : P1.ModelAt 35505 u0 del) {Γ Γ_stat : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 4500)
     (hsub : Γ_stat ⊆ Γ)
     (hres : ∀ γ ∈ Γ_stat, MarkResidues D (M.label γ) (F.scalar γ))
     (hnode : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)

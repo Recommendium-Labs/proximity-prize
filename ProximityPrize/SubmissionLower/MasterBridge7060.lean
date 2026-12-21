@@ -23,7 +23,7 @@ abbrev rankFee : ℕ := 75650731951448
 abbrev fullAnchorFee : ℕ := 75650732236821
 abbrev lowEnd : ℕ := 150
 abbrev midStart : ℕ := 151
-abbrev farStart : ℕ := 4041
+abbrev farStart : ℕ := 4376
 
 def anchorReserve (w : ℕ) : ℕ :=
   2130706433 * ((35505 - w) / 2) + 35505 + 262144 + 1
@@ -48,8 +48,8 @@ def WindowBound (lo hi : ℤ) (cap : ℕ) : Prop :=
     AnchoredFamily M Γ → lo ≤ M.overhead → M.overhead ≤ hi → Γ.card ≤ cap
 
 def LowWindow1640 : Prop := WindowBound 1 150 lowBudget7000
-def MiddleWindow3215 : Prop := WindowBound 151 4040 midBudget7000
-def FarWindow34339 : Prop := WindowBound 4041 35505 farBudget7000
+def MiddleWindow3215 : Prop := WindowBound 151 4375 midBudget7000
+def FarWindow34339 : Prop := WindowBound 4376 35505 farBudget7000
 
 private theorem anchorReserve_le (w : ℕ) : anchorReserve w ≤ anchorReserve 0 := by
   unfold anchorReserve
@@ -128,7 +128,7 @@ theorem protocol_of_three_bands
   intro u D M Γ hFam hlo hhi
   by_cases h1 : M.overhead ≤ 150
   · exact ⟨1, hlo, (hLow u D M Γ hFam hlo h1).trans_eq windowBudget_1_eq.symm⟩
-  · by_cases h2 : M.overhead ≤ 4040
+  · by_cases h2 : M.overhead ≤ 4375
     · exact ⟨151, by omega, (hMid u D M Γ hFam (by omega) h2).trans_eq windowBudget_1641_eq.symm⟩
     · exact ⟨4041, by omega, (hFar u D M Γ hFam (by omega) hhi).trans_eq windowBudget_3216_eq.symm⟩
 
