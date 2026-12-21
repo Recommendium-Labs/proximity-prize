@@ -97,8 +97,8 @@ def Menu {W : WindowCert} {A : Finset K} {J : Marks}
       ¬p ∣ U*V ∧ HasCap4 U (bankCap cap) ∧ HasCap4 V (exactClass4 p) ∧
       ∀ γ ∈ A, p ∈ J γ → (∃ q ∈ Vs, q ∈ J γ) ∨ U*V ∈ J γ
 
-theorem quotient_oracle (cov : Coverage44) {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem quotient_oracle (cov : Coverage44) {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
@@ -156,7 +156,7 @@ theorem quotient_oracle (cov : Coverage44) {u del} (M : P1.ModelAt 35193 u del) 
     obtain ⟨_,hband⟩ := anchor_info D
     rcases hband with ⟨ha,_⟩ | ⟨ha,hb,_⟩
     · have qi := Koala7000.Anchor25QCert.regular cov.ordinary (hi := false) (m := M.overhead.toNat)
-        (by change 151 ≤ _; omega) (by change _ ≤ 2600; omega) reg
+        (by change 1 ≤ _; omega) (by change _ ≤ 2600; omega) reg
       obtain ⟨Vs,U,V,hc,hvals,huv,hU,hV,hvan⟩ :=
         menu p hp (Koala7000.Anchor25QCert.tierBankLo (exactClass4 p).1.1 (exactClass4 p).1.2.2.2 (exactClass4 p).1.2.2.1)
           (by rw [decide_eq_false (not_lt.mpr ha)]; exact qi)

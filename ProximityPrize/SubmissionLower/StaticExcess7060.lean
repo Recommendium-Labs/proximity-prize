@@ -3341,7 +3341,7 @@ Given `P = P_stat * P_mov` in `Source2` with:
 - `HasCap4 (sourceToPoly4 P_stat) (P₀, 0)` with `Chamber4 P₀`, `P₀.1 < p7000`, `TrueWeightLT (sourceToPoly4 P_stat) k p7000`,
 then the number of retained shifts in `Γ_stat` vanishing on `P_stat` is at most
 `excessTotal P₀ k e_kill`! -/
-theorem static_excess_product_count {h D0 w t u A₀ A₁ S Lpole W e_kill : ℕ}
+theorem static_excess_product_count_of_pointwise {h e_kill : ℕ}
     {D : PoleData h} (Crt : CRTLift D) (poles : Finset (Fin 2))
     {u0 del} (M : P1.ModelAt 35505 u0 del) {Γ Γ_stat : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 4500)
@@ -3349,14 +3349,12 @@ theorem static_excess_product_count {h D0 w t u A₀ A₁ S Lpole W e_kill : ℕ
     (hres : ∀ γ ∈ Γ_stat, MarkResidues D (M.label γ) (F.scalar γ))
     (hnode : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (hdvd_den : ∀ γ ∈ Γ_stat, ∀ i ∈ poles, (Crt.denominator i).eval (seedPair (M.label γ) i) ≠ 0)
-    {P_stat P_mov : Source2} (hP_stat_ne : P_stat ≠ 0) (hP_mov_ne : P_mov ≠ 0)
+    {P_stat : Source2} (hP_stat_ne : P_stat ≠ 0)
     (hP_stat_Z : IsZFreeSource2 P_stat)
-    (hno_mov : ∀ γ ∈ Γ_stat, evalAt2 P_mov (M.label γ) (F.scalar γ) ≠ 0)
-    (hamb : P_stat * P_mov ∈ TriWeightedAmbient D0 w t u A₀ A₁ (b7000 + M.overhead.toNat) W)
-    (hphys : P_stat * P_mov ∈ Koala6971.Order2.physical2 (fun i => algebraMap K L (M.word i)) S)
-    (hpole : ∀ i ∈ poles, P_stat * P_mov ∈ singleBlockPoleSpace Crt i Lpole 0)
-    (hex_gap : (e_kill : ℤ) * (((T7000 + 2 + poles.card * h : ℕ) : ℤ) - ((b7000 + M.overhead.toNat : ℕ) : ℤ)) <
-      ((S * T7000 + poles.card * h * Lpole : ℕ) : ℤ) - (W : ℤ))
+    (hex_stat : ∀ (γ : K) (hγ : γ ∈ Γ_stat), ∃ A' : Finset I,
+      A' ⊆ (F.mark γ (hsub hγ)).bad.support ∧ A'.card = T7000 ∧
+      (e_kill : ℤ) * (((T7000 + 2 + poles.card * h : ℕ) : ℤ) - ((b7000 + M.overhead.toNat : ℕ) : ℤ)) <
+        excess2 Crt poles (fun i => algebraMap K L (M.word i)) A' (b7000 + M.overhead.toNat) P_stat)
     {P₀ : Cap4} (hCh₀ : Chamber4 P₀) (hPlt : P₀.1 < p7000)
     (hcap₀ : HasCap4 (sourceToPoly4 P_stat) (P₀, 0))
     (hwt₀ : TrueWeightLT (sourceToPoly4 P_stat) (b7000 + M.overhead.toNat) p7000)
@@ -3374,7 +3372,6 @@ theorem static_excess_product_count {h D0 w t u A₀ A₁ S Lpole W e_kill : ℕ
     · simp [h0]
     · have hk_val : (P1.k : ℤ) - 1 = (b7000 : ℤ) := by decide
       omega
-  have hP_ne : P_stat * P_mov ≠ 0 := mul_ne_zero hP_stat_ne hP_mov_ne
   let _ : StrongNormalizationMonoid Source2 := UniqueFactorizationMonoid.strongNormalizationMonoid
   -- Factor `P_stat` into normalized irreducibles in `Source2`!
   let fac : Multiset Source2 := UniqueFactorizationMonoid.normalizedFactors P_stat
@@ -3730,29 +3727,25 @@ theorem static_excess_product_count {h D0 w t u A₀ A₁ S Lpole W e_kill : ℕ
           have hcov_R : Γ_R ⊆ Γ_d ∪ Γ_h := by
             intro γ hγ
             have hγS := (Finset.mem_filter.mp hγ).1
-            let hA : Finset I := (F.mark γ (hsub hγS)).bad.support
-            have hA_card : T7000 ≤ hA.card := (F.mark γ (hsub hγS)).bad.agreement
-            obtain ⟨A', hA'_sub, hA'_card⟩ := Finset.exists_subset_card_eq hA_card
+            obtain ⟨A', hA'_sub, hA'_card, hA'_ex⟩ := hex_stat γ hγS
             have hexP : (e_kill : ℤ) * (((A'.card + 2 + poles.card * h : ℕ) : ℤ) - (k : ℤ)) <
-                excess2 Crt poles wordL A' k (R ^ e * (H_stat * P_mov)) := by
-              have hunit_mul : R ^ e * (H_stat * P_mov) = (u_unit⁻¹ : Source2ˣ) * (P_stat * P_mov) := by
-                calc R ^ e * (H_stat * P_mov)
-                    = ((u_unit⁻¹ : Source2ˣ) * (u_unit : Source2ˣ)) * (R ^ e * H_stat) * P_mov := by
-                        rw [Units.inv_mul, one_mul, mul_assoc]
-                  _ = (u_unit⁻¹ : Source2ˣ) * ((R ^ e * H_stat * (u_unit : Source2ˣ)) * P_mov) := by ring
-                  _ = (u_unit⁻¹ : Source2ˣ) * (P_stat * P_mov) := by rw [hu_eq]
-              have heq_ex : excess2 Crt poles wordL A' k (R ^ e * (H_stat * P_mov)) =
-                  excess2 Crt poles wordL A' k (P_stat * P_mov) := by
-                have hadd := excess2_mul Crt poles wordL A' hk2 (u_unit⁻¹.ne_zero) hP_ne
+                excess2 Crt poles wordL A' k (R ^ e * H_stat) := by
+              have hunit_mul : R ^ e * H_stat = (u_unit⁻¹ : Source2ˣ) * P_stat := by
+                calc R ^ e * H_stat
+                    = ((u_unit⁻¹ : Source2ˣ) * (u_unit : Source2ˣ)) * (R ^ e * H_stat) := by
+                        rw [Units.inv_mul, one_mul]
+                  _ = (u_unit⁻¹ : Source2ˣ) * (R ^ e * H_stat * (u_unit : Source2ˣ)) := by ring
+                  _ = (u_unit⁻¹ : Source2ˣ) * P_stat := by rw [hu_eq]
+              have heq_ex : excess2 Crt poles wordL A' k (R ^ e * H_stat) =
+                  excess2 Crt poles wordL A' k P_stat := by
+                have hadd := excess2_mul Crt poles wordL A' hk2 (u_unit⁻¹.ne_zero) hP_stat_ne
                 have hu0 : excess2 Crt poles wordL A' k (u_unit⁻¹ : Source2ˣ) = 0 :=
                   excess2_unit_eq_zero Crt poles wordL A' hk2 u_unit⁻¹
                 rw [hunit_mul, hadd, hu0, zero_add]
-              rw [heq_ex]
-              have hge := excess2_ge_of_mem Crt poles hk2 A' hP_ne hamb hphys hpole
-              rw [hA'_card] at hge ⊢
-              exact lt_of_lt_of_le hex_gap hge
+              rw [heq_ex, hA'_card]
+              exact hA'_ex
             have hdic := excess_dichotomy_source2 Crt poles wordL A' hk2 (by rw [hA'_card]; exact hgap_nn)
-              (hfs_irr R hRfs).ne_zero (mul_ne_zero hH_ne hP_mov_ne) hR2_ne hRe hexP
+              (hfs_irr R hRfs).ne_zero hH_ne hR2_ne hRe hexP
               (hres γ hγS) hnode (hdvd_den γ hγS) (hdeg_le γ (hsub hγS))
               (fun j hj => by
                 have hh := (F.mark γ (hsub hγS)).scalar_hits j (hA'_sub hj)
@@ -3762,8 +3755,7 @@ theorem static_excess_product_count {h D0 w t u A₀ A₁ S Lpole W e_kill : ℕ
                 rw [hlift, hh])
             rcases hdic with hd | hh
             · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hγ, hd⟩)
-            · rw [evalAt2_mul] at hh
-              exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hγ, (mul_eq_zero.mp hh).resolve_right (hno_mov γ hγS)⟩)
+            · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hγ, hh⟩)
           have hcard_R : (Γ_R.card : ℚ) ≤ (Γ_d.card : ℚ) + (Γ_h.card : ℚ) := by
             exact_mod_cast (Finset.card_le_card hcov_R).trans (Finset.card_union_le _ _)
           have hR2_Z : IsZFreeSource2 (MvPolynomial.pderiv 2 R) := isZFreeSource2_pderiv2 hRZ

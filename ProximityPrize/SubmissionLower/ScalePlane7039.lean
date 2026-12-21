@@ -62,14 +62,14 @@ private lemma slice_bound {f g : Poly4} (hf : Irreducible f)
 variable (c : ℕ)
 
 def allowed (s t : ℕ) : Prop :=
-  1000 * lamMode1 179011 135111 (planeCap s t) < 129 * p7000 ∧
-  Kcost1 179011 135111 (planeCap s t) ≤ 1000*c
+  1000 * lamMode1 178855 135446 (planeCap s t) < 129 * p7000 ∧
+  Kcost1 178855 135446 (planeCap s t) ≤ 1000*c
 
 instance (s t : ℕ) : Decidable (allowed c s t) := by unfold allowed; infer_instance
 
-lemma wide_cost {d r k : ℕ} (h : allowed c d r) (hk : k ≤ 135111) :
-    1000 * lamMode1 179011 k (planeCap d r) < 129 * p7000 ∧
-    Kcost1 179011 k (planeCap d r) ≤ 1000*c := by
+lemma wide_cost {d r k : ℕ} (h : allowed c d r) (hk : k ≤ 135446) :
+    1000 * lamMode1 178855 k (planeCap d r) < 129 * p7000 ∧
+    Kcost1 178855 k (planeCap d r) ≤ 1000*c := by
   exact ⟨(Nat.mul_le_mul_left _ (Koala7014.CascadePair.lamMode1_mono_k hk)).trans_lt h.1,
     (Koala7014.CascadePair.Kcost1_mono_k hk h.1).trans h.2⟩
 
@@ -77,8 +77,8 @@ def wideCharge (x y : Class4) (l : Cap4) : ℤ :=
   10 * I4 x y J0Class4 J0Class4 + 10 * I4 x y J0Class4 UClass4 +
   (c : ℤ) * I4 x y J0Class4 (l,0)
 
-theorem curveEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem curveEstimate {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178855 M Γ) (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 4375)
     {f g : Poly4} (hf : Irreducible f) (hp : onPlane f = f) (hg : onPlane g = g) (hnd : ¬f ∣ g)
     {x y : Class4} (hx : Chamber4 x.1) (hy : Chamber4 y.1)
     (hfx : HasCap4 f x) (hgy : HasCap4 g y)
@@ -120,7 +120,7 @@ theorem curveEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
     exact Finset.mem_biUnion.mpr ⟨C,Finset.mem_filter.mpr ⟨Ideal.mem_minimalPrimesFinset.mpr hm,γ,hγC⟩,hγC⟩
   have hdv := slice_bound hf hp hgP hx hy hfx hgy T hmin
   let k := 131071 + M.overhead.toNat
-  obtain ⟨heps,hk⟩ := wide_cost c hAllow (show k ≤ 135111 by unfold k;omega)
+  obtain ⟨heps,hk⟩ := wide_cost c hAllow (show k ≤ 135446 by unfold k;omega)
   have hone : ∀ C ∈ T,
       10 * ((pts C).card : ℚ) ≤ 10 * curveDeg4 C J0Class4 + 10 * curveDeg4 C UClass4 +
         (c : ℚ) * curveDeg4 C (l,0) := by
@@ -170,7 +170,7 @@ theorem curveEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
         exact RingHom.mem_ker.mp (h0 hf))
     rw [deg4Cap_eq_curveDeg4 hc1 hch] at hi'
     push_cast at hi'
-    have hkk : (Kcost1 179011 k l : ℚ) ≤ 1000*(c : ℚ) := by exact_mod_cast hk
+    have hkk : (Kcost1 178855 k l : ℚ) ≤ 1000*(c : ℚ) := by exact_mod_cast hk
     have hll := mul_le_mul_of_nonneg_right hkk hL
     unfold k at hll
     linarith
@@ -207,8 +207,8 @@ lemma wideCharge_add (x x' y : Class4) (l : Cap4) :
   simp only [wideCharge,I4_add_left]
   ring
 
-theorem flatEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem flatEstimate {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178855 M Γ) (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 4375)
     {f g : Poly4} (hf : f ≠ 0)
     (hc : ∀ P : Poly4, P ∣ f → P ∣ g →
       P.degreeOf 0 = 0 ∧ P.degreeOf 1 = 0 ∧ P.degreeOf 2 = 0)

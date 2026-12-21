@@ -65,7 +65,7 @@ def feasible (W : WindowCert) (e : Reserve) (k : ℕ) : Prop :=
   ∃ ss, (∀ s ∈ ss, ready W s) ∧ listOK W e W.skI.A ss ∧ checks (xPlan W) e ∧
     payTotal W e ss + k ≤ middleCap
 
-structure Carrier {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
+structure Carrier {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (W : WindowCert) (A : Finset K)
     (D : Donors (xPlan W) A (kernels M F)) : Prop where
   init : StartData D
@@ -73,7 +73,7 @@ structure Carrier {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
   dataP : Package M F A W []
   offer : ∀ s, ready W s → Detected M F A W s
 
-theorem Carrier.paid {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K}
+theorem Carrier.paid {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K}
     {F : P1.FamilyAt T7000 M Γ} {W : WindowCert} {A : Finset K}
     {D : Donors (xPlan W) A (kernels M F)} (b : Carrier M F W A D)
     {e : Reserve} {k : ℕ} (h : feasible W e k) :
@@ -87,16 +87,17 @@ structure Budget39 (W : WindowCert) : Prop where
   init : common (xPlan W)
   hA : W.h0.A ≤ 25000
   plain : feasible W .plain 50000000000
-  hard : ∀ {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
+  hard : ∀ {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (A : Finset K) (D : Donors (xPlan W) A (kernels M F)),
-    151 ≤ M.overhead → M.overhead ≤ 3429 → W.lo ≤ M.overhead.toNat → M.overhead.toNat ≤ W.hi →
+    1 ≤ M.overhead → M.overhead ≤ 3429 → W.lo ≤ M.overhead.toNat → M.overhead.toNat ≤ W.hi →
     A ⊆ Γ → Carrier M F W A D →
     ∀ p, Irreducible p → Terminal D p →
       ¬ordinaryCert (xPlan W) A (kernels M F) p → exceptional (exactClass4 p) →
       Settled M F A W p
 
-theorem cascade_reverse_bound (cov : Koala7000.Cascade26A.Coverage44) {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hmid : M.overhead ≤ 3429)
+open scoped Classical in
+theorem cascade_reverse_bound (cov : Koala7000.Cascade26A.Coverage44) {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead) (hmid : M.overhead ≤ 3429)
     (h22J : IsolatedJet22JSpec7014)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
@@ -117,12 +118,14 @@ theorem cascade_reverse_bound (cov : Koala7000.Cascade26A.Coverage44) {u del} (M
     (hH0'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H0'.coeff j))
     (hH0'_deg : H0'.natDegree ≤ W.h0.A)
     (hH0'_cap : ∀ j, HasCap4 (H0'.coeff j) (rowClass4 W.h0))
-    (hH0_van : ∀ γ ∈ Γ, MvPolynomial.eval (jetPoint M F γ) S0_stat ≠ 0 →
+    (Γ_s0 : Finset K)
+    (hH0_van : ∀ γ ∈ Γ, γ ∉ Γ_s0 →
       ∀ r0 ≤ W.h0.g, ∀ r1 ≤ W.h0.g,
         MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0)
+    (hstatic_opt : Γ_s0.card ≤ staticPrice W)
     (b : Budget39 W) : Γ.card ≤ middleCap := by
   classical
-  have hhi : M.overhead ≤ 4040 := by omega
+  have hhi : M.overhead ≤ 4375 := by omega
   have hx := b.init
   have hrow := b.copy
   have hA0 := b.hA
@@ -134,33 +137,13 @@ theorem cascade_reverse_bound (cov : Koala7000.Cascade26A.Coverage44) {u del} (M
   set g0 := W.h0.g
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 135111 := by dsimp only [kM, b7000]; omega
-  have hcs_mono : csConst kM ≤ csConst kW := by
-    unfold csConst
-    exact Nat.mul_le_mul (Nat.add_le_add_right hk_le 1) (Cstat_mono_mid hkM_lo hkM_hi hk_le)
-  have hcp_mono : cpConst kM ≤ cpConst kW := cpConst_mono_mid hkM_hi
-  let Γ_s0 : Finset K := Γ.filter fun γ => MvPolynomial.eval (jetPoint M F γ) S0_stat = 0
+  have hkM_hi : kM ≤ 135446 := by dsimp only [kM, b7000]; omega
   let Γ_clean : Finset K := Γ \ Γ_s0
   have hclean_H0 : ∀ γ ∈ Γ_clean, ∀ r0 ≤ g0, ∀ r1 ≤ g0,
       MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0 := fun γ hγ => by
     have hmem := Finset.mem_sdiff.mp hγ
-    exact hH0_van γ hmem.1
-      (fun h0 => hmem.2 (Finset.mem_filter.mpr ⟨hmem.1, h0⟩))
-  have hstat_s0 : (Γ_s0.card : ℚ) ≤ (cpConst kW : ℚ) * (F0.1 : ℚ) ^ 2 + (csConst kW : ℚ) * (J4 F0 : ℚ) := by
-    have h1 := static_surface_product_count M F hlo hhi hF0_ch hF0_lt hS0_ne hS0_cap hS0_wt
-      (Finset.filter_subset _ _) (fun γ hγ => by rw [eval_staticJetPoint_eq_jetPoint M F γ hS0_Z]; exact (Finset.mem_filter.mp hγ).2)
-    have hJnn : (0 : ℚ) ≤ (J4 F0 : ℚ) := by exact_mod_cast J4_nonneg hF0_ch
-    have hcsQ : (csConst kM : ℚ) ≤ (csConst kW : ℚ) := by exact_mod_cast hcs_mono
-    have hcpQ : (cpConst kM : ℚ) ≤ (cpConst kW : ℚ) := by exact_mod_cast hcp_mono
-    exact h1.trans (add_le_add (mul_le_mul_of_nonneg_right hcpQ (sq_nonneg _))
-      (mul_le_mul_of_nonneg_right hcsQ hJnn))
-  have hstatic : Γ_s0.card ≤ staticPrice W := by
-    have hj0 : ((J4 F0).toNat : ℚ) = (J4 F0 : ℚ) := by exact_mod_cast Int.toNat_of_nonneg (J4_nonneg hF0_ch)
-    change Γ_s0.card ≤ csConst kW * (J4 F0).toNat + cpConst kW * (F0.1 * F0.1)
-    rw [← Nat.cast_le (α := ℚ)]
-    push_cast
-    rw [hj0,add_comm]
-    simpa only [sq] using hstat_s0
+    exact hH0_van γ hmem.1 hmem.2
+  have hstatic : Γ_s0.card ≤ staticPrice W := hstatic_opt
   let F_one (j : Fin 10) : Poly4 := sourceToPoly4 (P1 j)
   have h1p_one : ∀ j : Fin 10, Koala7000.Anchor25Q.IsOnePole (P1 j) := fun j =>
     Koala7000.Anchor25Q.isOnePole_of_rect (Koala7000.Plucker.triWeightedAmbient_le_rect _ _ _ _ _ _ _ _ (hP1_amb j))

@@ -237,9 +237,9 @@ theorem proof2031_8_241 : rangeTest 2031 2340 8 241 490 42700000000000000 ⟨351
   · exact ⟨device41, 102, 233, by omega, by omega, checked41_2031, by decide +kernel⟩
   · exact ⟨device46, 234, 490, by omega, by omega, checked46_2031, by decide +kernel⟩
 
-theorem projected1761_7 {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K1.K}
-    {F : P1.FamilyAt 179011 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
-    (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem projected1761_7 {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K1.K}
+    {F : P1.FamilyAt 178855 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
+    (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     (hl : 1761 ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ 2030)
     (hp : Pencil p 7 a) (ha : p.degreeOf 3 = a) (hp0 : 1 ≤ a) (ham : a ≤ 490)
     {Δ : Finset K1.K} (hs : Δ ⊆ Γ)
@@ -251,9 +251,9 @@ theorem projected1761_7 {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K1.K}
   · exact range_count hlo hhi hl hh proof1761_7_101 hp ha hp0 (by omega) hc hs hz
   · exact range_count hlo hhi hl hh proof1761_7_241 hp ha hp0 (by omega) ham hs hz
 
-theorem projected2031_8 {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K1.K}
-    {F : P1.FamilyAt 179011 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
-    (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem projected2031_8 {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K1.K}
+    {F : P1.FamilyAt 178855 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
+    (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     (hl : 2031 ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ 2340)
     (hp : Pencil p 8 a) (ha : p.degreeOf 3 = a) (hp0 : 1 ≤ a) (ham : a ≤ 490)
     {Δ : Finset K1.K} (hs : Δ ⊆ Γ)
@@ -265,9 +265,9 @@ theorem projected2031_8 {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K1.K}
   · exact range_count hlo hhi hl hh proof2031_8_101 hp ha hp0 (by omega) hc hs hz
   · exact range_count hlo hhi hl hh proof2031_8_241 hp ha hp0 (by omega) ham hs hz
 
-theorem projected2341_8 {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K1.K}
-    {F : P1.FamilyAt 179011 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
-    (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem projected2341_8 {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K1.K}
+    {F : P1.FamilyAt 178855 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
+    (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     (hl : 2341 ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ 2600)
     (hp : Pencil p 8 a) (ha : p.degreeOf 3 = a) (hp0 : 1 ≤ a) (ham : a ≤ 490)
     {Δ : Finset K1.K} (hs : Δ ⊆ Γ)
@@ -279,9 +279,9 @@ theorem projected2341_8 {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K1.K}
   · exact range_count hlo hhi hl hh proof2341_8_101 hp ha hp0 (by omega) hc hs hz
   · exact range_count hlo hhi hl hh proof2341_8_241 hp ha hp0 (by omega) ham hs hz
 
-theorem projected2601_8 {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K1.K}
-    {F : P1.FamilyAt 179011 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
-    (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem projected2601_8 {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K1.K}
+    {F : P1.FamilyAt 178855 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
+    (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     (hl : 2601 ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ 2900)
     (hp : Pencil p 8 a) (ha : p.degreeOf 3 = a) (hp0 : 1 ≤ a) (ham : a ≤ 490)
     {Δ : Finset K1.K} (hs : Δ ⊆ Γ)
@@ -293,9 +293,9 @@ theorem projected2601_8 {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K1.K}
   · exact range_count hlo hhi hl hh proof2601_8_101 hp ha hp0 (by omega) hc hs hz
   · exact range_count hlo hhi hl hh proof2601_8_241 hp ha hp0 (by omega) ham hs hz
 
-theorem projected2901_8 {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K1.K}
-    {F : P1.FamilyAt 179011 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
-    (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem projected2901_8 {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K1.K}
+    {F : P1.FamilyAt 178855 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
+    (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     (hl : 2901 ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ 3200)
     (hp : Pencil p 8 a) (ha : p.degreeOf 3 = a) (hp0 : 1 ≤ a) (ham : a ≤ 490)
     {Δ : Finset K1.K} (hs : Δ ⊆ Γ)
@@ -307,9 +307,9 @@ theorem projected2901_8 {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K1.K}
   · exact range_count hlo hhi hl hh proof2901_8_101 hp ha hp0 (by omega) hc hs hz
   · exact range_count hlo hhi hl hh proof2901_8_241 hp ha hp0 (by omega) ham hs hz
 
-theorem projected3201_8 {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K1.K}
-    {F : P1.FamilyAt 179011 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
-    (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem projected3201_8 {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K1.K}
+    {F : P1.FamilyAt 178855 M Γ} {p : Koala7000.IsolatedJet22J.Poly4} {a : ℕ}
+    (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     (hl : 3201 ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ 3429)
     (hp : Pencil p 8 a) (ha : p.degreeOf 3 = a) (hp0 : 1 ≤ a) (ham : a ≤ 490)
     {Δ : Finset K1.K} (hs : Δ ⊆ Γ)

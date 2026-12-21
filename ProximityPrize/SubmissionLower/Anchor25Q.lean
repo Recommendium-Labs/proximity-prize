@@ -494,7 +494,7 @@ private theorem anchor_25q_bonus_or_mcost
             have hcast_def : (∑ j ∈ I_star, (def1 (vx j) : ℤ)) = ((∑ j ∈ I_star, def1 (vx j) : ℕ) : ℤ) := by push_cast; rfl
             rw [hcast_def]
             have hn : n7014 = 262144 := rfl
-            have hT : T7014 = 179011 := rfl
+            have hT : T7014 = 178855 := rfl
             have hb : b7014 = 131071 := rfl
             omega
           have hmul_p2 := mul_le_mul_of_nonneg_left hdef_ge hp2_nn
@@ -1599,9 +1599,9 @@ theorem anchor_25q_of_poleData {cap : Koala7000.Anchor25QCert.Ceiling} (isHi : B
 Zero bonus on Tier A, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`, exact lower bound subsuming the
 `d = 7` kink. Wraps `anchor_25q_of_poleData true` for any anchored model/family `(M, F)` at
 `T = 179,011`, `H = 35,193`. -/
-theorem anchor_25q_lo_7014 {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ)
-    (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 2600)
+theorem anchor_25q_lo_7014 {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178855 M Γ)
+    (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 2600)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hcancel : CancelSource θ)
     (hd : (exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 41)
@@ -1653,8 +1653,8 @@ theorem anchor_25q_lo_7014 {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : 
 Zero bonus on Tier A, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`, exact lower bound subsuming the
 `d = 7` kink. Wraps `anchor_25q_of_poleData true` for any anchored model/family `(M, F)` at
 `T = 179,011`, `H = 35,193`. -/
-theorem anchor_25q_hi_7014 {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ)
+theorem anchor_25q_hi_7014 {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178855 M Γ)
     (hlo : 2601 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hcancel : CancelSource θ)

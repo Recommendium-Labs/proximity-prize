@@ -1288,6 +1288,7 @@ structure BankRow where
   u : ℕ
   g : ℕ
   A : ℕ
+  ek : ℕ := 0
 
 structure WindowCert where
   lo : ℕ
@@ -1303,12 +1304,17 @@ structure WindowCert where
   skU : BankRow
   residual : Bool := false
 
-def T7000 : ℕ := 179011
+def T7000 : ℕ := 178855
 def b7000 : ℕ := 131071
 def n7000 : ℕ := 262144
 def p7000 : ℕ := 2130706433
 
-/-- Pure-`Nat` single-row Plucker certificate checker (zero `Int` coercions in kernel). -/
+/-- Pure-`Nat` single-row Plucker certificate checker (zero `Int` coercions in kernel).
+When `r.ek > 0`, reserves the exact static excess gap `r.ek * (T7000 + 2 + l * h - (b7000 + h)) + 1`
+so `StaticExcess7060.static_excess_product_count` applies directly! -/
+def rowGap (l h ek : ℕ) : ℕ :=
+  if ek = 0 then 0 else ek * (T7000 + 2 + l * h - (b7000 + h)) + 1
+
 def rowCheck (lo hi l : ℕ) (r : BankRow) : Bool :=
   let (tc, td, ti) := triStatsFast r.D r.w r.t r.u
   let tr := triRankFastB r.S r.D r.w r.t r.u
@@ -1317,11 +1323,13 @@ def rowCheck (lo hi l : ℕ) (r : BankRow) : Bool :=
   let posSide (h : ℕ) : ℕ :=
     (r.A + 1) * (r.S * T7000 * tc + ti) + l * h * ((r.A + 1) * U)
   let negSide (h : ℕ) : ℕ :=
-    (r.A + 1) * ((b7000 + h) * td + n7000 * tr) + l * h * G
+    (r.A + 1) * ((b7000 + h) * td + n7000 * tr + rowGap l h r.ek * tc) + l * h * G
   Nat.ble 1 r.D &&
   Nat.ble cMidFull (rInf r.g 200) &&
   Nat.ble (r.A + 1) p7000 &&
   Nat.ble 1 (r.S * T7000 + l * lo * (r.D + r.w)) &&
+  Nat.ble (rowGap l lo r.ek + 1) (r.S * T7000 + l * lo * (r.D + r.w)) &&
+  Nat.ble (rowGap l hi r.ek + 1) (r.S * T7000 + l * hi * (r.D + r.w)) &&
   Nat.ble (r.S * T7000 + l * hi * (r.D + r.w) + 1) p7000 &&
   Nat.ble (negSide lo + 1) (posSide lo) &&
   Nat.ble (negSide hi + 1) (posSide hi)
@@ -1433,11 +1441,13 @@ def rowCheckFromVals (lo hi l : ℕ) (r : BankRow) (tc td ti tr U G : ℕ) : Boo
   let posSide (h : ℕ) : ℕ :=
     (r.A + 1) * (r.S * T7000 * tc + ti) + l * h * ((r.A + 1) * U)
   let negSide (h : ℕ) : ℕ :=
-    (r.A + 1) * ((b7000 + h) * td + n7000 * tr) + l * h * G
+    (r.A + 1) * ((b7000 + h) * td + n7000 * tr + rowGap l h r.ek * tc) + l * h * G
   Nat.ble 1 r.D &&
   Nat.ble cMidFull (rInf r.g 200) &&
   Nat.ble (r.A + 1) p7000 &&
   Nat.ble 1 (r.S * T7000 + l * lo * (r.D + r.w)) &&
+  Nat.ble (rowGap l lo r.ek + 1) (r.S * T7000 + l * lo * (r.D + r.w)) &&
+  Nat.ble (rowGap l hi r.ek + 1) (r.S * T7000 + l * hi * (r.D + r.w)) &&
   Nat.ble (r.S * T7000 + l * hi * (r.D + r.w) + 1) p7000 &&
   Nat.ble (negSide lo + 1) (posSide lo) &&
   Nat.ble (negSide hi + 1) (posSide hi)

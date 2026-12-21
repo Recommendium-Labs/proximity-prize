@@ -63,12 +63,12 @@ open Koala7000.Anchor25QCert
 open Koala7000.Cascade26A
 open Projection
 
-variable {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
     {A : Finset K} {W : WindowCert} {p : Poly4}
     {D : Donors (xPlan W) A (kernels M F)}
 
 theorem two_settled (bounds : TriBounds) (b : Carrier M F W A D) (f : Funding W)
-    (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+    (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     (hl : W.lo ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ W.hi) (hs : A ⊆ Γ)
     (hi : Irreducible p) (hp : Terminal D p)
     (hu : (exactClass4 p).1.2.2.1 = 1) (hr : (exactClass4 p).1.2.2.2 = 2)

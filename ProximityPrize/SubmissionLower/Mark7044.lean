@@ -80,8 +80,8 @@ def rawNew (k : ℕ) (x y : Class4) (C0 : Cap4) (B0 : ℕ) (C1 : Cap4) (B g : �
     (md S J0Class4 R + md S UClass4 R + ((Kcost1 T7014 k L1 : ℚ)/10000) * md S (L1,0) R) +
     (3*(B:ℚ)*md S R R + 2*(B:ℚ)/g*p7000*md S UClass4 R)
 
-lemma incident_new {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma incident_new {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 4375)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {x y xbar ybar : Class4}
@@ -421,7 +421,7 @@ lemma incident_new {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
     -- Construct `FiveSliceData S Curves` and partition `Curves` into the 5 disjoint groups!
     obtain ⟨data⟩ := exists_five_slice_data hRes hgYU hgZU hgJU hgKU Curves hCurves_props
     have h22J_C : ∀ C ∈ Curves, ((Γ_onC C).card : ℚ) ≤ ((K : ℚ) / 10000) * curveDeg4 C (L0, 0) := fun C hC => by
-      have h1 := h22J M F hlo hhi L0 C (hCurves_22J C hC) (Γ_onC C)
+      have h1 := h22J M F hlo (by omega) L0 C (hCurves_22J C hC) (Γ_onC C)
         ((Finset.filter_subset _ _).trans (hΓS_sub_pair.trans hsub))
         (fun γ hγ f hf => RingHom.mem_ker.mp ((Finset.mem_filter.mp hγ).2 hf))
       rw [deg4Cap_eq_curveDeg4 (hCurves_props C hC).2.2.1 hL0_ch] at h1

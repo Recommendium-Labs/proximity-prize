@@ -42,8 +42,8 @@ open scoped Polynomial BigOperators Pointwise
 
 noncomputable section
 
-theorem source_prices {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem source_prices {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 4375)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
@@ -62,10 +62,29 @@ theorem source_prices {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
   set u0 := base W
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 135111 := by dsimp only [kM, b7000]; omega
+  have hkM_hi : kM ≤ 135446 := by dsimp only [kM, b7000]; omega
   have hrow_D_lt : ∀ j : Fin 10, (W.ones j).D < p7000 := fun j => (D.good.2.2.1 j).2.2.2.2
   have hA0_lt := D.good.2.2.2.2.1
-  have hcp_mono : cpConst kM ≤ cpConst kW := cpConst_mono_mid hkM_hi
+  have hcp_mono : cpConst kM ≤ cpConst kW := by
+    have hcp_eq : cpConst kM = 587255 := by
+      unfold cpConst
+      refine max_eq_left (max_le (by omega) ?_)
+      have hT : T7000 = 178855 := rfl
+      have hdiff : n7000 - T7000 = 83289 := by decide
+      have hd : 0 < T7000 - kM := by rw [hT]; omega
+      have hdiv : ((2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 587243 := by
+        rw [Nat.div_le_iff_le_mul_add_pred hd]
+        have hmul : 587243 * 43409 ≤ 587243 * (T7000 - kM) :=
+          Nat.mul_le_mul_left _ (by rw [hT]; omega)
+        have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 43409 := by
+          rw [hdiff]
+          exact (Nat.mul_le_mul_right 83289 (show 2 * kM + 8 ≤ 2 * 135446 + 8 by omega)).trans (by decide)
+        have hle : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * (T7000 - kM) := hbound.trans hmul
+        have hsub : (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1 =
+            (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM - 1) := by omega
+        rw [hsub, mul_comm (T7000 - kM) 587243]; exact Nat.add_le_add_right hle _
+      omega
+    rw [hcp_eq]; exact le_max_left _ _
   let Primes := f.s
   have hP_irr : ∀ θ ∈ Primes, Irreducible θ := f.irr
   have hP_dvd0 : ∀ θ ∈ Primes, θ ∣ D.G 4 := fun _ hθ => f.dvd hθ
@@ -148,7 +167,7 @@ theorem source_prices {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
       obtain ⟨θ, hθ, hγθ⟩ := Finset.mem_biUnion.mp hγ
       dsimp only [G_lo]; rw [map_prod]
       exact Finset.prod_eq_zero hθ (Finset.mem_filter.mp hγθ).2
-    have h1 := static_lower_count M F hlo hhi (hrow_D_lt 4) hG_ne hG_cap hsub_lo hon_lo
+    have h1 := static_lower_count M F hlo (by omega) (hrow_D_lt 4) hG_ne hG_cap hsub_lo hon_lo
     have hcpQ : (cpConst kM : ℚ) ≤ (cpConst kW : ℚ) := by exact_mod_cast hcp_mono
     exact h1.trans (mul_le_mul_of_nonneg_right hcpQ (sq_nonneg _))
   -- 4c. Moving value (`a ≥ 1, t = 0, d ≥ 1`): total `≤ A_4 + p7000 * u0.d`!
@@ -269,14 +288,47 @@ theorem source_prices {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
           change m 2 = θ.support.sup (fun s : Fin 4 →₀ ℕ => s 2)
           rw [← Finset.sup'_eq_sup hne_s]; exact hmax.symm
         rw [MvPolynomial.degreeOf_eq_sup]; have := Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 2) hm; omega
-      have hcnt := Koala7044.Graph.graph_surface_bound M F hlo hhi (chamber4_exactClass4 θ) hu1
+      have hcnt := Koala7044.Graph.graph_surface_bound M F hlo (by omega) (chamber4_exactClass4 θ) hu1
         (lt_of_le_of_lt hθ_le0.1 (hrow_D_lt 4)) hθ_irr
         (hasCap4_mono (leClass4_mk le_rfl le_rfl le_rfl le_rfl (le_of_eq ha0)) (hasCap4_exactClass4 θ)) hRE hθ_wt
         (Γ_R := Γ_θ θ)
         (fun γ hγ => hclean (Finset.mem_filter.mp hγ).1)
         (fun γ hγ => by rw [eval_staticJetPoint_eq_jetPoint M F γ hθ_Z]; exact (Finset.mem_filter.mp hγ).2)
+      have hCstat_le : Cstat kM ≤ Cstat kW := by
+        have hC_eq : Cstat kM = 4 * kM := by
+          unfold Cstat
+          refine max_eq_left ?_
+          have hT : T7000 = 178855 := rfl
+          have hdiff : n7000 - T7000 = 83289 := by decide
+          have hd : 0 < T7000 - kM := by rw [hT]; omega
+          have hdiv : (2 * kM * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 4 * kM - 2 := by
+            rw [Nat.div_le_iff_le_mul_add_pred hd]
+            have hmul : (4 * kM - 2) * 43409 ≤ (4 * kM - 2) * (T7000 - kM) :=
+              Nat.mul_le_mul_left _ (by rw [hT]; omega)
+            have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 43409 := by
+              rw [hdiff]
+              have h1 : 2 * kM * 83289 + 86818 ≤ 4 * kM * 43409 := by
+                have hA : 2 * kM * 83289 = 166578 * kM := by ring
+                have hB : 4 * kM * 43409 = 173636 * kM := by ring
+                rw [hA, hB]
+                have hC : 86818 ≤ 7058 * kM :=
+                  le_trans (by decide : 86818 ≤ 7058 * 131071) (Nat.mul_le_mul_left 7058 hkM_lo)
+                calc 166578 * kM + 86818 ≤ 166578 * kM + 7058 * kM := Nat.add_le_add_left hC _
+                  _ = 173636 * kM := by ring
+              have h2 : (4 * kM - 2) * 43409 + 86818 = 4 * kM * 43409 := by
+                calc (4 * kM - 2) * 43409 + 86818
+                    = (4 * kM - 2) * 43409 + 2 * 43409 := rfl
+                  _ = (4 * kM - 2 + 2) * 43409 := (Nat.add_mul _ _ _).symm
+                  _ = 4 * kM * 43409 := by rw [Nat.sub_add_cancel (by omega)]
+              exact Nat.le_of_add_le_add_right (h1.trans_eq h2.symm)
+            have hle : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * (T7000 - kM) := hbound.trans hmul
+            have hsub : 2 * kM * (n7000 - T7000) + (T7000 - kM) - 1 =
+                2 * kM * (n7000 - T7000) + (T7000 - kM - 1) := by omega
+            rw [hsub, mul_comm (T7000 - kM) (4 * kM - 2)]; exact Nat.add_le_add_right hle _
+          omega
+        rw [hC_eq]; exact le_trans (Nat.mul_le_mul_left 4 hk_le) (le_max_left _ _)
       exact hcnt.trans (Koala7044.Graph.table_bound (P := exactClass4 θ) (Q := Q) hk_le
-        (Cstat_mono_mid hkM_lo hkM_hi hk_le) (chamber4_exactClass4 θ) hQ (hclass θ hθ))
+        hCstat_le (chamber4_exactClass4 θ) hQ (hclass θ hθ))
   intro θ hθ
   rw [hloci]
   have h := hst0_per θ hθ

@@ -65,8 +65,8 @@ def specialCost (k : ℕ) (x y xbar : Class4) : ℚ :=
     (p7000 : ℚ) * (I4 x y J0Class4 UClass4 : ℚ)) +
     (Cstat k : ℚ) * (I4 x y UClass4 (xbar.1, 0) : ℚ)
 
-lemma special_surfaces {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma special_surfaces {u del} (M : P1.ModelAt 35505 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead) (hhi : M.overhead ≤ 4375)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
@@ -83,8 +83,42 @@ lemma special_surfaces {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
         S0 ≤ pointKer4 (jetPoint M F γ) → IsResidualSurf S0 := by
   classical
   let kM : ℕ := b7000 + M.overhead.toNat
-  have hCstat_le : Cstat kM ≤ Cstat k :=
-    Cstat_mono_mid (by dsimp only [kM, b7000]; omega) (by dsimp only [kM, b7000]; omega) hk
+  have hCstat_le : Cstat kM ≤ Cstat k := by
+    have hC_eq : Cstat kM = 4 * kM := by
+      unfold Cstat
+      refine max_eq_left ?_
+      have hT : T7000 = 178855 := rfl
+      have hdiff : n7000 - T7000 = 83289 := by decide
+      have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
+      have hkM_hi : kM ≤ 135446 := by dsimp only [kM, b7000]; omega
+      have hd : 0 < T7000 - kM := by rw [hT]; omega
+      have hdiv : (2 * kM * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 4 * kM - 2 := by
+        rw [Nat.div_le_iff_le_mul_add_pred hd]
+        have hmul : (4 * kM - 2) * 43409 ≤ (4 * kM - 2) * (T7000 - kM) :=
+          Nat.mul_le_mul_left _ (by rw [hT]; omega)
+        have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 43409 := by
+          rw [hdiff]
+          have h1 : 2 * kM * 83289 + 86818 ≤ 4 * kM * 43409 := by
+            have hA : 2 * kM * 83289 = 166578 * kM := by ring
+            have hB : 4 * kM * 43409 = 173636 * kM := by ring
+            rw [hA, hB]
+            have hC : 86818 ≤ 7058 * kM :=
+              le_trans (by decide : 86818 ≤ 7058 * 131071) (Nat.mul_le_mul_left 7058 hkM_lo)
+            calc 166578 * kM + 86818 ≤ 166578 * kM + 7058 * kM := Nat.add_le_add_left hC _
+              _ = 173636 * kM := by ring
+          have h2 : (4 * kM - 2) * 43409 + 86818 = 4 * kM * 43409 := by
+            calc (4 * kM - 2) * 43409 + 86818
+                = (4 * kM - 2) * 43409 + 2 * 43409 := rfl
+              _ = (4 * kM - 2 + 2) * 43409 := (Nat.add_mul _ _ _).symm
+              _ = 4 * kM * 43409 := by rw [Nat.sub_add_cancel (by omega)]
+          exact Nat.le_of_add_le_add_right (h1.trans_eq h2.symm)
+        have hle : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * (T7000 - kM) := hbound.trans hmul
+        have hsub : 2 * kM * (n7000 - T7000) + (T7000 - kM) - 1 =
+            2 * kM * (n7000 - T7000) + (T7000 - kM - 1) := by omega
+        rw [hsub, mul_comm (T7000 - kM) (4 * kM - 2)]; exact Nat.add_le_add_right hle _
+      omega
+    rw [hC_eq]
+    exact (Nat.mul_le_mul_left 4 hk).trans (le_max_left _ _)
   -- Step 1: Decompose `AllMin := (Ideal.span {P1, P2}).minimalPrimesFinset` into special + residual surfaces!
   let J12 : Ideal Poly4 := Ideal.span {P1, P2}
   let AllMin : Finset (Ideal Poly4) := J12.minimalPrimesFinset
@@ -270,7 +304,7 @@ lemma special_surfaces {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
         mixedDeg4_surf_indep hdim.1 chamber4_U hxbar chamber4_unit chamber4_unit
           (by simp [leClass4, leCap4, addClass4, addCap4, unitClass4, unitCap4])
       rw [hsw]
-      exact product_1D_surface_count M F hlo hhi
+      exact product_1D_surface_count M F hlo (by omega)
         (coversCoords4_of_unit (i := 0) (by simp [leClass4, leCap4]))
         (fun i => by fin_cases i <;> first | exact chamber4_unit | exact chamber4_U | exact hxbar)
         (by simp [leClass4, leCap4, addClass4, addCap4, unitClass4, unitCap4, UClass4])

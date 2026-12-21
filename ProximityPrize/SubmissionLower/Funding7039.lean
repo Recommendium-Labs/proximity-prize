@@ -80,7 +80,7 @@ structure Funding (W : WindowCert) : Prop where
   endNine : W.lo ≤ 3429 → 3201 ≤ W.hi → feasible W (.custom 9 2 3) 26700000000000000
   endLong : W.lo ≤ 3429 → 3201 ≤ W.hi → feasible W (.custom 10 2 3) 29550000000000000
 
-variable {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35505 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
     {A : Finset K} {W : WindowCert} {e : Reserve} {p : Poly4}
     {D : Donors (xPlan W) A (kernels M F)}
 

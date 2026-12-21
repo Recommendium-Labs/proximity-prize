@@ -41,12 +41,25 @@ def uCap (W : WindowCert) : Class4 := rowClass4 (coeffRow W.skU W.mU)
 def uPair (W : WindowCert) (e : Reserve) : ℕ :=
   fee ((pricing (iPlan W)).rates e.upper (uCap W)) e.upper
 
+def excessPriceNat (P₀ : Cap4) (k e_kill : ℕ) : ℕ :=
+  let cs := Cstat k
+  let cp := cpConst k
+  let j := (J4 P₀).toNat
+  let m := (M4 P₀ P₀ Koala7014.Bezout4Cap.ray3).toNat
+  let e1 := e_kill + 1
+  let d3 := e1 * e1 * e1
+  let d2 := e1 * e1
+  cp * (P₀.1 * P₀.1) + 2 * cs * j +
+    ((5 * cs + 3 * ((k + 1) * k)) * j + d3 - 1) / d3 +
+    ((2 * ((k + 1) * k)) * m + d2 - 1) / d2
+
 def staticPrice (W : WindowCert) : ℕ :=
   let f := (rowClass4 W.h0).1
   let k := b7000 + W.hi
-  csConst k * (J4 f).toNat + cpConst k * (f.1 * f.1)
+  if W.h0.ek = 0 then csConst k * (J4 f).toNat + cpConst k * (f.1 * f.1)
+  else excessPriceNat f k W.h0.ek
 
-def middleCap : ℕ := 272833171052840554
+def middleCap : ℕ := 260867253078547373
 
 def ordinaryTotal (W : WindowCert) : ℕ :=
   staticPrice W + cost (xPlan W) .plain + cost (yPlan W) .plain + slopeCost (tPlan W) .plain
